@@ -76,7 +76,7 @@ createButton("🍇 ESP Trái Ác Quỷ", function()
 	end
 end)
 
--- 🌊 Sea Event cơ bản
+-- 🌊 Sea Event
 local seaEvent = false
 createButton("🌊 Sea Event", function()
 	seaEvent = not seaEvent
@@ -85,72 +85,4 @@ createButton("🌊 Sea Event", function()
 			while seaEvent do
 				for _, obj in pairs(workspace:GetChildren()) do
 					if obj.Name:find("SeaBeast") and obj:FindFirstChild("Humanoid") and obj.Humanoid.Health > 0 then
-						hrp.CFrame = obj.HumanoidRootPart.CFrame * CFrame.new(0, 0, 10)
-						game:GetService("VirtualInputManager"):SendKeyEvent(true, "C", false, game)
-						wait(0.2)
-					end
-				end
-				wait(2)
-			end
-		end)
-	end
-end)
-
--- 🧬 Auto Haki
-local autoHaki = false
-createButton("🧬 Auto Haki", function()
-	autoHaki = not autoHaki
-	if autoHaki then
-		task.spawn(function()
-			while autoHaki do
-				local remote = game:GetService("ReplicatedStorage"):FindFirstChild("Remotes"):FindFirstChild("CommF_")
-				if remote then
-					remote:InvokeServer("Buso")
-				end
-				wait(5)
-			end
-		end)
-	end
-end)
-
--- 💾 Lưu & Tải trạng thái
-local settings = {}
-createButton("💾 Lưu trạng thái", function()
-	settings = {
-		autoFarm = autoFarm,
-		seaEvent = seaEvent,
-		autoHaki = autoHaki
-	}
-end)
-
-createButton("🔄 Tải lại trạng thái", function()
-	autoFarm = settings.autoFarm or false
-	seaEvent = settings.seaEvent or false
-	autoHaki = settings.autoHaki or false
-end)
-
--- 🧹 Clear Lag
-createButton("🧹 Clear Lag", function()
-	for _, v in pairs(workspace:GetChildren()) do
-		if v:IsA("Tool") or v:IsA("Part") or v:IsA("MeshPart") then
-			v:Destroy()
-		end
-	end
-end)
-
--- 💤 Anti AFK
-createButton("💤 Anti AFK", function()
-	local vu = game:GetService("VirtualUser")
-	player.Idled:Connect(function()
-		vu:Button2Down(Vector2.new())
-		wait(1)
-		vu:Button2Up(Vector2.new())
-	end)
-end)
-
--- ✅ Thông báo hoàn tất
-game.StarterGui:SetCore("SendNotification", {
-	Title = "✅ Shark Hub V2 Loaded",
-	Text = "Phiên bản đầy đủ đã sẵn sàng!",
-	Duration = 6
-})
+						hrp.CFrame = obj.HumanoidRootPart.CFrame * CFrame
